@@ -24,9 +24,6 @@ npx prisma db push
 npm run db:seed
 npm run dev
 ```
-
-Open [http://localhost:3000](http://localhost:3000)
-
 **Demo login:** `aisha@college.edu` / `demo1234`
 
 ## Scripts
