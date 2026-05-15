@@ -1,0 +1,11 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: orders-service
+    static_configs:
+      - targets: ["orders-service:3001"]
+
+  - job_name: inventory-service
+    static_configs:
+      - targets: ["inventory-service:3002"]

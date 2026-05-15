@@ -1,0 +1,11 @@
+# Override for chaos experiments — use with:
+#   docker compose -f docker-compose.yml -f docker-compose.chaos.yml up -d
+services:
+  inventory-service:
+    environment:
+      CHAOS_FORCE_500: "true"
+      CHAOS_LATENCY_MS: "0"
+
+  orders-service:
+    environment:
+      BARE_MODE: "true"

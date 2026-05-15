@@ -1,0 +1,5 @@
+services:
+  inventory-service:
+    environment:
+      CHAOS_LATENCY_MS: "4000"
+      CHAOS_FORCE_500: "false"
