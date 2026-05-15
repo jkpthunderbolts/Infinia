@@ -1,0 +1,66 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  items     Item[]
+  claims    Claim[]
+}
+
+model Item {
+  id          String     @id @default(cuid())
+  type        ItemType
+  title       String
+  description String
+  category    String
+  location    String
+  eventDate   DateTime
+  imageUrl    String?
+  status      ItemStatus @default(OPEN)
+  posterId    String
+  poster      User       @relation(fields: [posterId], references: [id])
+  claims      Claim[]
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+}
+
+model Claim {
+  id        String      @id @default(cuid())
+  itemId    String
+  item      Item        @relation(fields: [itemId], references: [id])
+  claimerId String
+  claimer   User        @relation(fields: [claimerId], references: [id])
+  message   String
+  status    ClaimStatus @default(PENDING)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  @@unique([itemId, claimerId])
+}
+
+enum ItemType {
+  LOST
+  FOUND
+}
+
+enum ItemStatus {
+  OPEN
+  CLAIM_PENDING
+  RESOLVED
+}
+
+enum ClaimStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
